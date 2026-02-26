@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Politics & History — Knowledge Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --paper: #f5f0e8;
+  --cream: #ede7d5;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --red: #8b1a1a;
+  --green: #1a5c2e;
+  --blue: #1a3a5c;
+  --muted: #7a6e5a;
+  --border: rgba(26,18,8,0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(184,134,11,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(139,26,26,0.06) 0%, transparent 60%);
+}
+
+/* Subtle paper texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== LAYOUT ===== */
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== HEADER ===== */
+.masthead {
+  text-align: center;
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.masthead-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.masthead-rule::before, .masthead-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.masthead-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(36px, 7vw, 68px);
+  font-weight: 900;
+  line-height: 1.0;
+  color: var(--ink);
+  letter-spacing: -1px;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.masthead-sub {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.masthead-bottom-rule {
+  margin-top: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+}
+
+/* ===== TOPIC TABS ===== */
+.topics {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.topic-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-family: 'Source Serif 4', serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.topic-btn:hover { background: var(--cream); color: var(--ink); }
+
+.topic-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.topic-btn .count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+.topic-btn:not(.active) .count {
+  background: rgba(26,18,8,0.1);
+}
+
+/* ===== PROGRESS ===== */
+.progress-bar-wrap {
+  margin-bottom: 32px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--cream);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--red));
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* ===== QUESTION CARD ===== */
+.question-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 40px 44px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 20px rgba(26,18,8,0.06), 0 1px 3px rgba(26,18,8,0.08);
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--stripe-color, var(--gold));
+}
+
+.q-topic-badge {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--badge-color, var(--gold));
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.q-topic-badge::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.q-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+/* ===== OPTIONS ===== */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.18s;
+  background: var(--paper);
+  position: relative;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.option:hover:not(.locked) {
+  background: var(--cream);
+  border-color: var(--gold);
+  transform: translateX(3px);
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+  transition: all 0.18s;
+  font-family: 'Source Serif 4', serif;
+}
+
+.option:hover:not(.locked) .option-letter {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+.option.correct {
+  background: #f0faf4;
+  border-color: var(--green);
+}
+
+.option.correct .option-letter {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.option.wrong {
+  background: #fdf0f0;
+  border-color: var(--red);
+}
+
+.option.wrong .option-letter {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.option.reveal-correct {
+  background: #f0faf4;
+  border-color: var(--green);
+  opacity: 0.8;
+}
+
+.option.reveal-correct .option-letter {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.option.locked { cursor: default; }
+
+.option-check {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 16px;
+  display: none;
+}
+
+.option.correct .option-check,
+.option.wrong .option-check,
+.option.reveal-correct .option-check { display: block; }
+
+/* Feedback */
+.feedback {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 3px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: none;
+  border-left: 3px solid;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.feedback.show { display: block; }
+.feedback.correct-fb { background: #f0faf4; border-color: var(--green); color: #1a4a2e; }
+.feedback.wrong-fb { background: #fdf0f0; border-color: var(--red); color: #5c1a1a; }
+
+.feedback strong { font-weight: 600; }
+
+/* ===== NEXT BUTTON ===== */
+.next-btn {
+  display: none;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 2px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.next-btn:hover { background: var(--red); transform: translateX(2px); }
+.next-btn.show { display: inline-block; }
+
+/* ===== RESULTS ===== */
+.results {
+  display: none;
+  text-align: center;
+  animation: slideIn 0.4s ease;
+}
+
+.results.show { display: block; }
+
+.results-crest {
+  font-size: 64px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.results-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.results-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+  margin: 16px 0;
+}
+
+.results-score span {
+  font-size: 32px;
+  color: var(--muted);
+}
+
+.results-label {
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 32px;
+}
+
+.results-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+  text-align: left;
+}
+
+.breakdown-item {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  border-top: 3px solid var(--item-color, var(--gold));
+}
+
+.breakdown-topic {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.breakdown-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.breakdown-score span { font-size: 14px; color: var(--muted); }
+
+.results-grade {
+  display: inline-block;
+  padding: 10px 28px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 32px;
+  border-radius: 2px;
+}
+
+.results-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-restart, .btn-review {
+  padding: 14px 32px;
+  border-radius: 2px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-restart { background: var(--ink); color: var(--paper); }
+.btn-restart:hover { background: var(--red); }
+.btn-review { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+.btn-review:hover { background: var(--cream); }
+
+/* Review mode */
+.review-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--rc-color, var(--gold));
+}
+
+.review-q { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.review-your { font-size: 13px; color: var(--red); margin-bottom: 4px; }
+.review-correct { font-size: 13px; color: var(--green); margin-bottom: 8px; }
+.review-explain { font-size: 13px; color: var(--muted); font-style: italic; line-height: 1.6; }
+.review-ok { color: var(--green); }
+
+/* ===== TOPIC COLORS ===== */
+/* monarchy-past */
+.t-monarchy-past { --stripe-color: #8b1a1a; --badge-color: #8b1a1a; }
+/* monarch-today */
+.t-monarch-today { --stripe-color: #b8860b; --badge-color: #b8860b; }
+/* parliament */
+.t-parliament { --stripe-color: #1a3a5c; --badge-color: #1a3a5c; }
+/* brexit */
+.t-brexit { --stripe-color: #1a5c2e; --badge-color: #1a5c2e; }
+
+.bd-monarchy-past { --item-color: #8b1a1a; }
+.bd-monarch-today { --item-color: #b8860b; }
+.bd-parliament    { --item-color: #1a3a5c; }
+.bd-brexit        { --item-color: #1a5c2e; }
+
+/* Filter controls */
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: gap;
+  gap: 8px;
+}
+
+.shuffle-btn {
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shuffle-btn:hover { background: var(--cream); color: var(--ink); }
+
+@media (max-width: 600px) {
+  .question-card { padding: 28px 24px; }
+  .q-text { font-size: 17px; }
+  .topics { gap: 6px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-rule">
+      <span class="masthead-eyebrow">Knowledge Quiz · British Politics & History</span>
+    </div>
+    <h1>The United<br><em>Kingdom</em></h1>
+    <p class="masthead-sub">Test your knowledge across four topics presented in class.<br>40 questions covering Monarchy, Parliament & Brexit.</p>
+    <div class="masthead-bottom-rule"></div>
+  </div>
+
+  <!-- TOPIC FILTER -->
+  <div class="topics">
+    <button class="topic-btn active" data-topic="all" onclick="filterTopic('all',this)">All Topics <span class="count" id="cnt-all">40</span></button>
+    <button class="topic-btn" data-topic="monarchy-past" onclick="filterTopic('monarchy-past',this)">English Monarchy (History) <span class="count" id="cnt-monarchy-past">10</span></button>
+    <button class="topic-btn" data-topic="monarch-today" onclick="filterTopic('monarch-today',this)">The Monarch Today <span class="count" id="cnt-monarch-today">10</span></button>
+    <button class="topic-btn" data-topic="parliament" onclick="filterTopic('parliament',this)">UK Parliament <span class="count" id="cnt-parliament">10</span></button>
+    <button class="topic-btn" data-topic="brexit" onclick="filterTopic('brexit',this)">Brexit <span class="count" id="cnt-brexit">10</span></button>
+  </div>
+
+  <!-- QUIZ META -->
+  <div class="quiz-meta">
+    <div class="progress-bar-wrap" style="flex:1;margin-bottom:0;margin-right:16px;">
+      <div class="progress-meta">
+        <span id="q-counter">Question 1 of 40</span>
+        <span id="score-display">Score: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <button class="shuffle-btn" onclick="shuffleAndRestart()">⇄ Shuffle</button>
+  </div>
+
+  <!-- QUESTION AREA -->
+  <div id="quiz-area">
+    <div id="question-card" class="question-card">
+      <div class="q-topic-badge" id="q-badge"></div>
+      <div class="q-number" id="q-number"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="results">
+    <div class="results-crest">👑</div>
+    <div class="results-title">Quiz Complete!</div>
+    <div class="results-score" id="final-score">0<span>/40</span></div>
+    <div class="results-label" id="final-label"></div>
+    <div class="results-grade" id="final-grade"></div>
+
+    <div class="results-breakdown" id="breakdown"></div>
+
+    <div class="results-btns">
+      <button class="btn-restart" onclick="restartQuiz()">↺ Try Again</button>
+      <button class="btn-review" onclick="showReview()">Review Answers</button>
+    </div>
+
+    <div id="review-section" style="display:none; margin-top:40px; text-align:left;">
+      <h2 style="font-family:'Playfair Display',serif; font-size:24px; margin-bottom:20px;">Answer Review</h2>
+      <div id="review-cards"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // ===== ENGLISH MONARCHY (HISTORY) =====
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'What is the Magna Carta?',
+    options: [
+      'A document that limited the king\'s power for the first time',
+      'A law that created the British Parliament',
+      'A religious text used to crown kings',
+      'A trade agreement between England and France'
+    ],
+    correct: 0,
+    explain: 'The Magna Carta (1215) was a landmark document that placed the first written limits on the king\'s power — he could no longer rule entirely as he wished.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'Why did the English lords force the king to sign the Magna Carta?',
+    options: [
+      'The king had become too powerful and controlled their lives too much',
+      'They wanted to start a republic without a king',
+      'They needed money to fight a war',
+      'The Pope demanded it for religious reasons'
+    ],
+    correct: 0,
+    explain: 'The English lords were used to more independence. When King John\'s rule became tyrannical and he demanded they fund a losing war, they refused and forced him to sign the Magna Carta to limit his control.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'Before the Magna Carta, what kind of power did the English king have?',
+    options: [
+      'Supreme authority — he decided laws, taxes, and could arrest anyone',
+      'He shared power equally with Parliament',
+      'He was only a symbolic figurehead',
+      'He needed the church\'s approval for every decision'
+    ],
+    correct: 0,
+    explain: 'Early English monarchs had supreme authority. They decided laws, taxes, and foreign policy on their own, and held full judicial authority — there were no real limits on their power.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'What was the Glorious Revolution?',
+    options: [
+      'A peaceful change of power that replaced a Catholic king with a Protestant one',
+      'A violent war that ended the monarchy permanently',
+      'A revolution that established England as a republic',
+      'A religious war between England and France'
+    ],
+    correct: 0,
+    explain: 'The Glorious Revolution (1688) replaced King James II — who was Catholic and wanted absolute power — with the Protestant William III. It was called "glorious" because there was very little bloodshed.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'Why was King James II unpopular with most people in Britain?',
+    options: [
+      'He was Catholic in a mainly Protestant country and wanted to rule without limits',
+      'He raised taxes so high that ordinary people starved',
+      'He tried to sell England to France',
+      'He banned all forms of public worship'
+    ],
+    correct: 0,
+    explain: 'Most of Britain was Protestant, and James II was Roman Catholic. His policies seemed to threaten religious freedom, and he also wanted to create an absolute monarchy with no checks on his power.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'What did the Bill of Rights (1689) achieve?',
+    options: [
+      'It gave Parliament the power to make important decisions — the king could no longer act alone',
+      'It abolished the monarchy completely',
+      'It gave ordinary citizens the right to vote',
+      'It made England a fully democratic republic'
+    ],
+    correct: 0,
+    explain: 'The Bill of Rights (1689) was a key step in limiting royal power. From then on, the king needed Parliament\'s approval for important decisions, and politicians gained immunity from royal punishment.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'How did the Magna Carta change what the king could do?',
+    options: [
+      'He could no longer demand money, control courts, or arrest people freely',
+      'He lost the right to declare war',
+      'He had to share the throne with Parliament',
+      'He could only rule for ten years at a time'
+    ],
+    correct: 0,
+    explain: 'After the Magna Carta, the king lost control over the courts, could no longer demand money from lords as he pleased, and could not simply arrest people he disliked — his power became significantly limited.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'Looking at English history, which of the following best describes the overall trend in royal power?',
+    options: [
+      'Royal power gradually decreased as Parliament and laws gained more control',
+      'Royal power grew stronger over the centuries',
+      'Power stayed exactly the same from the Anglo-Saxons to today',
+      'The monarchy was abolished and then brought back several times'
+    ],
+    correct: 0,
+    explain: 'Over time — through the Magna Carta, the Glorious Revolution, and the Bill of Rights — the power of the monarch steadily decreased, while Parliament took on more and more decision-making authority.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'During the Norman period, English kings were "vassals" to the King of France. What does this mean?',
+    options: [
+      'They were below the King of France and had to follow his authority',
+      'They were equal allies with the French king',
+      'They ruled France on behalf of the English crown',
+      'They were at war with France at all times'
+    ],
+    correct: 0,
+    explain: 'Being a vassal meant the English king was in a subordinate position — like a puppet monarch — who owed loyalty to the French king and held no fully independent power over England.'
+  },
+  {
+    topic: 'monarchy-past',
+    label: 'English Monarchy — History',
+    q: 'What was England before it became one unified kingdom?',
+    options: [
+      'A collection of separate smaller kingdoms',
+      'A colony ruled by the Roman Empire',
+      'A democratic republic with elected leaders',
+      'A federation of city-states like ancient Greece'
+    ],
+    correct: 0,
+    explain: 'England started as multiple separate Anglo-Saxon kingdoms. Over time, especially through the leadership of the Kingdom of Wessex, these were united into one Kingdom of England.'
+  },
+
+  // ===== THE MONARCH TODAY =====
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'Who is the current King of the United Kingdom?',
+    options: ['King Charles III', 'King William V', 'King Philip II', 'King Edward IX'],
+    correct: 0,
+    explain: 'King Charles III became king after the death of his mother, Queen Elizabeth II. He was born in Buckingham Palace and his parents were Queen Elizabeth II and Prince Philip.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'What does it mean that the UK is a "constitutional monarchy"?',
+    options: [
+      'The king is head of state, but real political power belongs to Parliament',
+      'The king rules the country and makes all important decisions',
+      'There is no king — Parliament has total control',
+      'The king and Parliament share equal power'
+    ],
+    correct: 0,
+    explain: 'In a constitutional monarchy, the monarch is the head of state but does not govern. Political power lies with Parliament and the elected government. The king plays mainly a symbolic and ceremonial role.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'Can the British king refuse to sign a law passed by Parliament?',
+    options: [
+      'No — the king must sign all laws passed by Parliament',
+      'Yes — the king can veto any law he dislikes',
+      'Only if the Prime Minister agrees with him',
+      'Only in times of war or national crisis'
+    ],
+    correct: 0,
+    explain: 'The king gives "Royal Assent" — a formal signing of laws. This is a constitutional requirement. The monarch cannot veto or refuse laws passed by Parliament.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'What is the king\'s role in relation to politics?',
+    options: [
+      'He must remain neutral and cannot take political sides',
+      'He votes in Parliament on important issues',
+      'He decides which party can form the government',
+      'He writes the laws that Parliament then votes on'
+    ],
+    correct: 0,
+    explain: 'The monarch must remain politically neutral at all times. He may meet the Prime Minister regularly to advise and ask questions, but he cannot make political decisions or publicly support any party.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'What is one thing the British monarch does in their ceremonial role?',
+    options: [
+      'Opens Parliament and delivers the King\'s Speech',
+      'Votes on new laws in the House of Commons',
+      'Appoints and fires government ministers directly',
+      'Sets the national budget each year'
+    ],
+    correct: 0,
+    explain: 'The monarch\'s ceremonial duties include leading the State Opening of Parliament and delivering the King\'s Speech. They also represent the UK during state visits and give awards.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'What is a criticism of the monarchy being undemocratic?',
+    options: [
+      'The position of head of state is inherited by birth — people cannot vote for or against it',
+      'The monarch costs too much money to maintain',
+      'The monarch travels too much abroad',
+      'The king\'s speech is too long and boring'
+    ],
+    correct: 0,
+    explain: 'In a democracy, leaders are chosen by the people. The king inherits his role — he didn\'t earn it through achievement or win it in an election. Critics argue the head of state should be someone the public can choose.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'Why do some people argue the monarchy is good for Britain?',
+    options: [
+      'It brings in tourists, represents national tradition, and keeps the country stable',
+      'It allows faster decision-making without elections',
+      'It means Britain doesn\'t need a Prime Minister',
+      'It gives Britain a stronger army'
+    ],
+    correct: 0,
+    explain: 'Supporters of the monarchy point out that it attracts millions of tourists, brings international attention, and gives the country a sense of tradition, stability, and national identity that goes beyond politics.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'Why do some people argue the monarchy is too expensive?',
+    options: [
+      'It is funded by taxpayers and costs a lot for security, palaces, and ceremonies',
+      'The king spends too much on personal shopping',
+      'The monarchy requires Britain to maintain a large army',
+      'Royal weddings are paid for by the government'
+    ],
+    correct: 0,
+    explain: 'The monarchy is funded through the Sovereign Grant — money from taxpayers. Critics argue that the high costs of security, palaces, state visits, and ceremonies could be better spent on public services.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'How can royal scandals affect the monarchy?',
+    options: [
+      'They damage public trust and make people question whether the monarchy should exist',
+      'They have no effect — the public always supports the royal family',
+      'They make the monarchy stronger by creating media attention',
+      'They only affect the individual involved, not the institution'
+    ],
+    correct: 0,
+    explain: 'Scandals — like the Prince Andrew/Epstein affair — damage the public image of the entire royal family. Social media makes criticism spread faster, increasing pressure on the institution.'
+  },
+  {
+    topic: 'monarch-today',
+    label: 'The Monarch Today',
+    q: 'What is the relationship between the king and the Prime Minister?',
+    options: [
+      'They meet regularly — the king can advise but not control the PM',
+      'The king appoints and can dismiss the PM whenever he wants',
+      'They have no formal contact with each other',
+      'The PM reports to the king and follows his instructions'
+    ],
+    correct: 0,
+    explain: 'The king and Prime Minister meet regularly. The king has the right to be informed, to advise, and to warn — but the PM makes the actual political decisions. The king must remain politically neutral.'
+  },
+
+  // ===== UK PARLIAMENT =====
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What is the main job of the UK Parliament?',
+    options: [
+      'To make laws, debate national issues, and keep the government accountable',
+      'To advise the king on ceremonial matters',
+      'To manage the UK\'s foreign embassies',
+      'To run the national health service and schools'
+    ],
+    correct: 0,
+    explain: 'Parliament is the UK\'s supreme legislative body. Its three main responsibilities are making laws, debating important national issues, and monitoring the actions of the government.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What are the two "Houses" of Parliament called?',
+    options: [
+      'The House of Commons and the House of Lords',
+      'The House of Representatives and the Senate',
+      'The Lower Chamber and the Upper Chamber',
+      'The Elected House and the Royal House'
+    ],
+    correct: 0,
+    explain: 'The UK Parliament consists of the House of Commons (elected) and the House of Lords (appointed/inherited), along with the Monarch. Both houses must agree for a law to be passed.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What is the key difference between the House of Commons and the House of Lords?',
+    options: [
+      'Members of the Commons are elected by the public; Lords are not elected',
+      'The Lords make laws and the Commons just debates them',
+      'The Commons is older than the Lords',
+      'The Lords have more power than the Commons'
+    ],
+    correct: 0,
+    explain: 'The 650 members of the House of Commons (MPs) are elected by voters at general elections. Members of the House of Lords gain their seats through appointment, inheritance, or special positions — not through public votes.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What is the role of the Prime Minister?',
+    options: [
+      'To lead the government, set policies, and run the country day-to-day',
+      'To represent the UK at ceremonial events like the king',
+      'To write all new laws and present them to Parliament',
+      'To manage the army and defence independently'
+    ],
+    correct: 0,
+    explain: 'The Prime Minister leads the government and cabinet, sets government priorities and policies, appoints senior ministers, and represents the UK both at home and abroad.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What happens to a new law before it is officially passed?',
+    options: [
+      'It goes through several stages of reading, debate, and approval in both Houses, then gets Royal Assent',
+      'The Prime Minister writes it and the king signs it immediately',
+      'Parliament votes on it once and it becomes law',
+      'The Supreme Court checks it before Parliament sees it'
+    ],
+    correct: 0,
+    explain: 'A new law starts as a "Bill." It passes through multiple stages — readings, debate, detailed examination — in both the House of Commons and House of Lords. Finally, the Monarch gives Royal Assent and it becomes law.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'Why does the UK use a system of "checks and balances"?',
+    options: [
+      'To make sure no single part of government has too much power',
+      'To speed up the process of making new laws',
+      'To give the king more control over Parliament',
+      'To prevent other countries from influencing British politics'
+    ],
+    correct: 0,
+    explain: 'Checks and balances mean that the legislative (Parliament), executive (Prime Minister and Cabinet), and judicial (courts) branches all have limits on their power and can hold each other accountable.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'How does Parliament today differ from Parliament in the past?',
+    options: [
+      'Today it represents ordinary people through elections; in the past it mainly served the king and wealthy nobles',
+      'Today Parliament has less power than it did in the past',
+      'Parliament has remained exactly the same since the Middle Ages',
+      'In the past, Parliament was more democratic than it is today'
+    ],
+    correct: 0,
+    explain: 'Historically, Parliament was controlled by the Monarch and represented mainly wealthy landowners. Today it is the main law-making body with elected MPs representing the population, and it limits the Monarch\'s power.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What does an MP (Member of Parliament) do?',
+    options: [
+      'Represents their local area, debates issues, and votes on new laws in the House of Commons',
+      'Advises the king on foreign policy decisions',
+      'Manages the local police force in their area',
+      'Writes the national budget and presents it to the Prime Minister'
+    ],
+    correct: 0,
+    explain: 'MPs are elected to represent their constituencies (local areas). In the House of Commons they debate national issues, examine and propose new laws, and vote on legislation including finance bills.'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'Which of the following describes the UK\'s political system correctly?',
+    options: [
+      'A parliamentary democracy and constitutional monarchy',
+      'A presidential republic like the United States',
+      'An absolute monarchy where the king rules',
+      'A federal state like Germany or the USA'
+    ],
+    correct: 0,
+    explain: 'The UK is a parliamentary democracy (laws are made by an elected Parliament) and a constitutional monarchy (the king is head of state but power lies with Parliament and the elected government).'
+  },
+  {
+    topic: 'parliament',
+    label: 'UK Parliament',
+    q: 'What is the Magna Carta\'s connection to Parliament?',
+    options: [
+      'It was the first step in limiting the king\'s power, which eventually led to a stronger Parliament',
+      'It created the House of Commons directly',
+      'It gave ordinary people the right to vote for the first time',
+      'It had nothing to do with Parliament'
+    ],
+    correct: 0,
+    explain: 'The Magna Carta (1215) was the starting point — the first written limits on royal power. Over the following centuries, this principle grew into the modern Parliament we have today, where elected representatives hold the real power.'
+  },
+
+  // ===== BREXIT =====
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What is Brexit?',
+    options: [
+      'The UK\'s decision to leave the European Union',
+      'A trade agreement between the UK and the USA',
+      'A new political party in the UK',
+      'A British word for a general election'
+    ],
+    correct: 0,
+    explain: 'Brexit is a combination of "Britain" and "exit." It describes the UK\'s decision to leave the European Union, which officially happened on 31 January 2020.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'How did the British people decide whether to leave the EU?',
+    options: [
+      'Through a public vote called a referendum',
+      'Parliament voted on it without asking the public',
+      'The Prime Minister made the decision alone',
+      'The king announced the decision after consulting his advisors'
+    ],
+    correct: 0,
+    explain: 'In June 2016, the British public voted in a referendum — a direct public vote on a single question. The question was: "Should the UK remain a member of the EU or leave the EU?"'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What was the main result of the Brexit referendum?',
+    options: [
+      'A small majority voted to leave — about 52% Leave vs 48% Remain',
+      'An overwhelming majority of 70% voted to leave',
+      'The result was a draw so Parliament decided',
+      'The majority voted to remain but Parliament overruled them'
+    ],
+    correct: 0,
+    explain: '51.9% voted Leave and 48.1% voted Remain — a relatively close result. England and Wales voted mostly to leave, while Scotland and Northern Ireland voted mostly to remain.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What was the main argument of people who wanted to LEAVE the EU?',
+    options: [
+      'Britain should control its own laws, borders, and money — not Brussels',
+      'The EU was going to collapse financially',
+      'Britain was paying too little into the EU',
+      'The EU was stopping Britain from trading with other countries'
+    ],
+    correct: 0,
+    explain: 'The main Leave arguments were: controlling immigration, reclaiming national sovereignty ("Take Back Control"), and redirecting the money paid to the EU back into the UK instead.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What was the main argument of people who wanted to REMAIN in the EU?',
+    options: [
+      'Leaving would make trade harder, damage the economy, and reduce Britain\'s global influence',
+      'The EU was about to give Britain more power and money',
+      'Remaining would allow Britain to abolish all immigration',
+      'The EU provided Britain\'s military protection'
+    ],
+    correct: 0,
+    explain: 'Remain supporters argued that the EU was Britain\'s biggest trading partner, that leaving would create trade barriers and economic damage, and that EU membership gave Britain more political influence in the world.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What happened in British politics right after the referendum result?',
+    options: [
+      'Prime Minister David Cameron resigned because he had supported Remain',
+      'David Cameron immediately started the Brexit process',
+      'Parliament rejected the referendum result and stayed in the EU',
+      'There was a second referendum held the following week'
+    ],
+    correct: 0,
+    explain: 'David Cameron had campaigned for Remain. After the Leave result, he resigned. Theresa May then took over but struggled to negotiate a deal. Boris Johnson eventually completed Brexit in 2020.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What does "national sovereignty" mean in the context of the Brexit debate?',
+    options: [
+      'The idea that Britain should make its own laws and decisions without being controlled by the EU',
+      'The belief that Britain should become a monarchy again',
+      'The demand that all EU citizens leave Britain immediately',
+      'The wish to join a different international organisation'
+    ],
+    correct: 0,
+    explain: '"Take Back Control" was the famous Leave slogan. It referred to the idea that the EU had too much power over British laws, borders, and money — and that Parliament, not Brussels, should be the supreme authority.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'What are some negative consequences of Brexit that have been reported?',
+    options: [
+      'Higher food prices, companies moving to EU countries, and a divided society',
+      'A dramatic economic boom and falling prices',
+      'Improved trade relations with all European countries',
+      'Fewer political arguments and greater unity'
+    ],
+    correct: 0,
+    explain: 'Brexit led to new trade barriers with the EU, which caused higher food prices and a shortage of workers. Many companies relocated to EU countries, and British society became deeply politically polarised.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'Why did Brexit create problems for Scotland and Northern Ireland specifically?',
+    options: [
+      'Both regions voted strongly to Remain, raising questions about their future in the UK',
+      'Both regions had to pay a special Brexit tax',
+      'Their leaders were personally friends with EU politicians',
+      'They were the only parts of the UK that traded with Europe'
+    ],
+    correct: 0,
+    explain: 'Scotland voted heavily to remain in the EU, strengthening the Scottish independence movement. Northern Ireland also voted to remain, and Brexit complicated its relationship with Ireland (an EU member), creating a political and constitutional crisis.'
+  },
+  {
+    topic: 'brexit',
+    label: 'Brexit',
+    q: 'Looking back today, how do most British people view Brexit?',
+    options: [
+      'Most now consider it to have been a mistake or a failure',
+      'The majority say it was a great success',
+      'Opinion is perfectly split with no clear view',
+      'Most people have forgotten about it and moved on'
+    ],
+    correct: 0,
+    explain: 'According to 2025 surveys, around 61% of British people now view Brexit as a failure. Only about 13% consider it a success. The debate over its impact continues to divide generations and social classes in the UK.'
+  },
+];
+
+// State
+let activeQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let userAnswers = [];
+let topicFilter = 'all';
+let topicScores = { 'monarchy-past': {c:0,t:0}, 'monarch-today': {c:0,t:0}, 'parliament': {c:0,t:0}, 'brexit': {c:0,t:0} };
+
+const TOPIC_LABELS = {
+  'monarchy-past': 'English Monarchy (History)',
+  'monarch-today': 'The Monarch Today',
+  'parliament': 'UK Parliament',
+  'brexit': 'Brexit'
+};
+
+const TOPIC_COLORS = {
+  'monarchy-past': '#8b1a1a',
+  'monarch-today': '#b8860b',
+  'parliament': '#1a3a5c',
+  'brexit': '#1a5c2e'
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function filterTopic(topic, btn) {
+  topicFilter = topic;
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  startQuiz();
+}
+
+function shuffleAndRestart() {
+  startQuiz();
+}
+
+function startQuiz() {
+  let pool = topicFilter === 'all' ? [...ALL_QUESTIONS] : ALL_QUESTIONS.filter(q => q.topic === topicFilter);
+  activeQuestions = shuffle(pool);
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+  userAnswers = [];
+  topicScores = { 'monarchy-past': {c:0,t:0}, 'monarch-today': {c:0,t:0}, 'parliament': {c:0,t:0}, 'brexit': {c:0,t:0} };
+
+  // Update total count in score display
+  document.getElementById('score-display').textContent = 'Score: 0';
+
+  document.getElementById('quiz-area').style.display = '';
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('review-section').style.display = 'none';
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = activeQuestions[currentIndex];
+  const total = activeQuestions.length;
+  answered = false;
+
+  // Card topic class
+  const card = document.getElementById('question-card');
+  card.className = 'question-card t-' + q.topic;
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = '';
+
+  // Badge
+  const badge = document.getElementById('q-badge');
+  badge.textContent = q.label;
+  badge.style.color = TOPIC_COLORS[q.topic];
+
+  document.getElementById('q-number').textContent = `Question ${currentIndex + 1} of ${total}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-counter').textContent = `Question ${currentIndex + 1} of ${total}`;
+  document.getElementById('score-display').textContent = `Score: ${score}`;
+
+  // Progress
+  document.getElementById('progress-fill').style.width = ((currentIndex / total) * 100) + '%';
+
+  // Options — shuffle option order
+  const optOrder = shuffle([0,1,2,3]);
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  const letters = ['A','B','C','D'];
+
+  optOrder.forEach((origIdx, displayIdx) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.dataset.orig = origIdx;
+    div.innerHTML = `<span class="option-letter">${letters[displayIdx]}</span><span class="option-text">${q.options[origIdx]}</span><span class="option-check"></span>`;
+    div.onclick = () => selectAnswer(div, origIdx);
+    optionsEl.appendChild(div);
+  });
+
+  // Feedback + next
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.textContent = '';
+
+  document.getElementById('next-btn').classList.remove('show');
+}
+
+function selectAnswer(el, chosenIdx) {
+  if (answered) return;
+  answered = true;
+
+  const q = activeQuestions[currentIndex];
+  const isCorrect = chosenIdx === q.correct;
+  const optionsEl = document.getElementById('options');
+  const allOpts = optionsEl.querySelectorAll('.option');
+
+  // Lock all
+  allOpts.forEach(opt => {
+    opt.classList.add('locked');
+    const origIdx = parseInt(opt.dataset.orig);
+    if (origIdx === q.correct && !isCorrect) {
+      opt.classList.add('reveal-correct');
+      opt.querySelector('.option-check').textContent = '✓';
+    }
+  });
+
+  // Style chosen
+  if (isCorrect) {
+    el.classList.add('correct');
+    el.querySelector('.option-check').textContent = '✓';
+    score++;
+    topicScores[q.topic].c++;
+  } else {
+    el.classList.add('wrong');
+    el.querySelector('.option-check').textContent = '✗';
+  }
+  topicScores[q.topic].t++;
+
+  // Record
+  userAnswers.push({ q, chosen: chosenIdx, correct: isCorrect });
+
+  // Feedback
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = isCorrect
+    ? `<strong>✓ Correct!</strong> ${q.explain}`
+    : `<strong>✗ Not quite.</strong> The correct answer was: <strong>${q.options[q.correct]}</strong>. ${q.explain}`;
+
+  document.getElementById('score-display').textContent = `Score: ${score}`;
+
+  // Show next
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.classList.add('show');
+  nextBtn.textContent = currentIndex < activeQuestions.length - 1 ? 'Next Question →' : 'See Results →';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= activeQuestions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const results = document.getElementById('results');
+  results.classList.add('show');
+
+  const total = activeQuestions.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById('final-score').innerHTML = `${score}<span>/${total}</span>`;
+
+  let label = '', grade = '';
+  if (pct >= 90) { label = 'Outstanding — a truly regal performance!'; grade = 'Grade: A+ · Distinction'; }
+  else if (pct >= 75) { label = 'Excellent work — you know your British politics well!'; grade = 'Grade: A · Merit'; }
+  else if (pct >= 60) { label = 'Good effort — a solid foundation of knowledge.'; grade = 'Grade: B · Pass'; }
+  else if (pct >= 45) { label = 'Fair attempt — review the topics and try again.'; grade = 'Grade: C · Developing'; }
+  else { label = 'Keep studying — the kingdom awaits your return!'; grade = 'Grade: D · Needs Improvement'; }
+
+  document.getElementById('final-label').textContent = label;
+  document.getElementById('final-grade').textContent = grade;
+
+  // Breakdown
+  const bd = document.getElementById('breakdown');
+  bd.innerHTML = '';
+  const topicOrder = ['monarchy-past','monarch-today','parliament','brexit'];
+  topicOrder.forEach(t => {
+    const ts = topicScores[t];
+    if (ts.t === 0) return;
+    const div = document.createElement('div');
+    div.className = `breakdown-item bd-${t}`;
+    div.innerHTML = `<div class="breakdown-topic">${TOPIC_LABELS[t]}</div><div class="breakdown-score">${ts.c}<span>/${ts.t}</span></div>`;
+    bd.appendChild(div);
+  });
+
+  // Progress complete
+  document.getElementById('progress-fill').style.width = '100%';
+}
+
+function restartQuiz() {
+  document.getElementById('review-section').style.display = 'none';
+  startQuiz();
+}
+
+function showReview() {
+  const rs = document.getElementById('review-section');
+  if (rs.style.display !== 'none') { rs.style.display = 'none'; return; }
+  rs.style.display = 'block';
+
+  const container = document.getElementById('review-cards');
+  container.innerHTML = '';
+
+  userAnswers.forEach((ua, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-card';
+    div.style.setProperty('--rc-color', ua.correct ? TOPIC_COLORS[ua.q.topic] : '#8b1a1a');
+    div.innerHTML = `
+      <div class="review-q">${i+1}. ${ua.q.q}</div>
+      ${ua.correct
+        ? `<div class="review-correct review-ok">✓ Your answer: ${ua.q.options[ua.chosen]}</div>`
+        : `<div class="review-your">✗ Your answer: ${ua.q.options[ua.chosen]}</div>
+           <div class="review-correct">✓ Correct: ${ua.q.options[ua.q.correct]}</div>`}
+      <div class="review-explain">${ua.q.explain}</div>
+    `;
+    container.appendChild(div);
+  });
+
+  rs.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Init
+startQuiz();
+</script>
+</body>
+</html>
